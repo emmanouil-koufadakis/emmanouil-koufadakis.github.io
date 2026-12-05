@@ -8,15 +8,16 @@ import { getContent } from '../data/content';
 const { profile, href, t } = getContent(Astro.currentLocale);
 import { headshot } from '../data/headshot';
 
-// Every home page section, in page order. Short labels so they fit the top bar.
+// Every home page section, mostly in page order. Short labels so they fit the top bar.
+// About (the synopsis) is fourth, so it is one of the tabs always shown; Brands has its place.
 const links = [
   { href: href('/#experience'), label: t('ui.nav.experience') },
   { href: href('/#work'), label: t('ui.nav.work') },
   { href: href('/#reviews'), label: t('ui.nav.reviews') },
-  { href: href('/#clients'), label: t('ui.nav.clients') },
+  { href: href('/#about'), label: t('ui.nav.about') },
   { href: href('/#posts'), label: t('ui.nav.posts') },
   { href: href('/#guide'), label: t('ui.nav.guide') },
-  { href: href('/#about'), label: t('ui.nav.about') },
+  { href: href('/#clients'), label: t('ui.nav.clients') },
   { href: href('/#skills'), label: t('ui.nav.skills') },
   { href: href('/#certifications'), label: t('ui.nav.certifications') },
   { href: href('/#credits'), label: t('ui.nav.credits') },
