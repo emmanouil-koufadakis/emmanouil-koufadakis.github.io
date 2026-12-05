@@ -11,10 +11,13 @@ import '@fontsource/carlito/400-italic.css';
 import '@fontsource/carlito/700.css';
 import { CV_PHONE } from 'astro:env/server';
 import { getContent } from '../data/content';
-const { certifications, education, experience, formatPeriod, languages, profile, skills, volunteering, t, htmlLang } = getContent(Astro.currentLocale);
+import { qrSvg, qrTarget } from '../data/cv-qr';
+const { certifications, education, experience, formatPeriod, languages, profile, skills, volunteering, t, htmlLang, lang } = getContent(Astro.currentLocale);
 
 const siteUrl = new URL('/', Astro.site);
 const showSite = !['localhost', '127.0.0.1'].includes(siteUrl.hostname);
+// QR code to the site for printed copies; like the site link, only in renders for the live address.
+const qr = showSite ? await qrSvg(qrTarget(siteUrl, lang)) : undefined;
 const main = experience.filter((r) => r.onCv);
 const earlier = experience.filter((r) => !r.onCv);
 ---
@@ -29,17 +32,27 @@ const earlier = experience.filter((r) => !r.onCv);
   <body>
     <article class="page">
       <header class="top">
-        <h1>{profile.name}<span class="cred">, {profile.credentials}</span></h1>
-        <p class="headline">{profile.headline} · {t('ui.cv.headline_skills')}</p>
-        <p class="contact">
-          <span>{profile.location}</span>
-          {CV_PHONE && <span>{CV_PHONE}</span>}
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        </p>
-        <p class="contact">
-          <a href={profile.linkedin}>{profile.linkedinLabel}</a>
-          {showSite && <a href={siteUrl.href}>{siteUrl.host}</a>}
-        </p>
+        <div class="top-text">
+          <h1>{profile.name}<span class="cred">, {profile.credentials}</span></h1>
+          <p class="headline">{profile.headline} · {t('ui.cv.headline_skills')}</p>
+          <p class="contact">
+            <span>{profile.location}</span>
+            {CV_PHONE && <span>{CV_PHONE}</span>}
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          </p>
+          <p class="contact">
+            <a href={profile.linkedin}>{profile.linkedinLabel}</a>
+            {showSite && <a href={siteUrl.href}>{siteUrl.host}</a>}
+          </p>
+        </div>
+        {
+          qr && (
+            <figure class="qr">
+              <div class="qr-code" role="img" aria-label={t('ui.cv.qr_alt')} set:html={qr} />
+              <figcaption>{t('ui.cv.qr_caption')}</figcaption>
+            </figure>
+          )
+        }
       </header>
 
       <section>
@@ -146,7 +159,12 @@ const earlier = experience.filter((r) => !r.onCv);
   @media screen {
     .page { padding: 16mm 0; }
   }
-  .top { border-bottom: 2px solid #5b2fd6; padding-bottom: 3.2mm; margin-bottom: 1.5mm; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; border-bottom: 2px solid #5b2fd6; padding-bottom: 3.2mm; margin-bottom: 1.5mm; }
+  .top-text { flex: 1; min-width: 0; }
+  /* QR code to the website, top right, for printed copies. */
+  .qr { flex: none; width: 20mm; margin: 0; text-align: center; }
+  .qr-code :global(svg) { display: block; width: 20mm; height: 20mm; }
+  .qr figcaption { margin-top: 1mm; font-size: 7pt; line-height: 1.15; color: #6b6676; }
   h1 { font-size: 24pt; font-weight: 700; letter-spacing: 0; color: #15121c; line-height: 1.05; }
   .cred { font-weight: 400; color: #6b6676; font-size: 15pt; }
   .headline { margin-top: 1.4mm; font-weight: 700; color: #5b2fd6; font-size: 11pt; }
