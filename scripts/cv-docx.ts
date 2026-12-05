@@ -164,6 +164,11 @@ export async function buildCvDocx(lang: Lang, { phone, siteUrl, browser }: DocxO
     }),
     new Paragraph({ style: 'Contact', children: joinWith<TextRun | ExternalHyperlink>(contactLine1, sep) }),
     new Paragraph({ style: 'Contact', children: joinWith<TextRun | ExternalHyperlink>(contactLine2, sep) }),
+    // The first questions agencies ask: right to work, notice, how contracts are done.
+    new Paragraph({
+      style: 'Contact',
+      children: joinWith([profile.rightToWorkCv, profile.availability, profile.contractStatus].map((text) => new TextRun(text)), sep),
+    }),
     // The accent rule under the header, on a short empty line of its own: like on the PDF it sits
     // clear of the text and runs under the QR code, in every viewer.
     new Paragraph({

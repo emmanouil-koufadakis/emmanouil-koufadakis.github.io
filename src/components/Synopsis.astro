@@ -1,6 +1,13 @@
 ---
 import { getContent } from '../data/content';
 const { certifications, education, languages, profile, volunteering, t } = getContent(Astro.currentLocale);
+
+const recruiterFacts = [
+  { label: t('ui.recruiters.right_to_work'), value: profile.rightToWork },
+  { label: t('ui.recruiters.notice'), value: profile.availability },
+  { label: t('ui.recruiters.contracts'), value: profile.contractStatus },
+  { label: t('ui.recruiters.open_to'), value: profile.workPreference },
+];
 ---
 <section id="about" class="synopsis" aria-labelledby="about-title">
   <div class="wrap grid">
@@ -10,6 +17,20 @@ const { certifications, education, languages, profile, volunteering, t } = getCo
       {profile.about.map((p) => <p class="para">{p}</p>)}
     </div>
     <aside class="facts" aria-label={t('ui.synopsis.facts_label')}>
+      {/* The first questions agencies ask, answered up front. */}
+      <div class="block recruiters">
+        <h3 class="eyebrow">{t('ui.recruiters.title')}</h3>
+        <dl>
+          {
+            recruiterFacts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
       <div class="block">
         <h3 class="eyebrow">{t('ui.synopsis.education')}</h3>
         <ul>
@@ -90,6 +111,12 @@ const { certifications, education, languages, profile, volunteering, t } = getCo
   .block strong { font-weight: 650; }
   .block span { color: var(--color-ink-faint); font-size: 0.9375rem; }
   .langs { grid-template-columns: 1fr 1fr; }
+  /* Recruiter facts: a small label over each answer, set apart from the blocks below by a rule. */
+  .recruiters { padding-bottom: 1.6rem; border-bottom: 1px solid var(--color-line); }
+  .recruiters dl { display: grid; gap: 0.85rem; margin: 0.85rem 0 0; }
+  .recruiters dl div { display: grid; gap: 0.1rem; }
+  .recruiters dt { color: var(--color-ink-faint); font-size: 0.875rem; }
+  .recruiters dd { margin: 0; font-weight: 650; }
   .block .diss { font-size: 0.875rem; font-style: italic; }
   .jump {
     display: inline-block;

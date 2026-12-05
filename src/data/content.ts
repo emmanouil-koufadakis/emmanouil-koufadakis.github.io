@@ -186,6 +186,10 @@ function load(lang: Lang) {
     bookingNote: t('profile.booking_note'),
     availability: t('profile.availability'),
     workPreference: t('profile.work_preference'),
+    /** Quick facts for recruitment agencies: About section and the CV header. */
+    rightToWork: t('profile.right_to_work'),
+    rightToWorkCv: t('profile.right_to_work_cv'),
+    contractStatus: t('profile.contract_status'),
     stats: all('SELECT id, value FROM stats ORDER BY sort').map((r) => ({ value: String(r.value), label: t(`stat.${r.id}.label`) })),
     /** The PDF in this language (the Greek one falls back to English if not set). */
     cvFile: (lang === 'el' && setting('cv_file_el')) || setting('cv_file'),

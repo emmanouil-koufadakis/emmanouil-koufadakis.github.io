@@ -44,6 +44,12 @@ const earlier = experience.filter((r) => !r.onCv);
             <a href={profile.linkedin}>{profile.linkedinLabel}</a>
             {showSite && <a href={siteUrl.href}>{siteUrl.host}</a>}
           </p>
+          {/* The first questions agencies ask: right to work, notice, how contracts are done. */}
+          <p class="contact facts">
+            <span>{profile.rightToWorkCv}</span>
+            <span>{profile.availability}</span>
+            <span>{profile.contractStatus}</span>
+          </p>
         </div>
         {
           qr && (
@@ -171,6 +177,8 @@ const earlier = experience.filter((r) => !r.onCv);
   .contact { margin-top: 1.2mm; display: flex; flex-wrap: wrap; gap: 0 3.5mm; color: #4a4554; }
   .contact > * + *::before { content: '|'; margin-right: 3.5mm; color: #b5b0bf; }
   .contact a { color: inherit; text-decoration: none; }
+  /* Recruiter facts: the dates' size, so the line reads as a detail and fits one line in Greek too. */
+  .contact.facts { font-size: 9.5pt; }
   section { margin-top: 3.4mm; }
   h2 {
     font-size: 10pt;
