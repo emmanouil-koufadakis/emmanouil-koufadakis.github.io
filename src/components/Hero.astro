@@ -4,6 +4,7 @@ import { getContent } from '../data/content';
 const { profile, t } = getContent(Astro.currentLocale);
 
 const [firstName, ...lastNames] = profile.name.split(' ');
+import CvDownload from './CvDownload.astro';
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-art" aria-hidden="true">
@@ -35,10 +36,7 @@ const [firstName, ...lastNames] = profile.name.split(' ');
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.3-7.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8Z" /></svg>
           {t('ui.hero.browse')}
         </a>
-        <a class="btn btn-ghost" href={profile.cvFile} download>
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" /></svg>
-          {t('ui.common.download_cv')}
-        </a>
+        <CvDownload uid="hero" />
         <a class="btn btn-ghost" href="#contact">{t('ui.common.get_in_touch')}</a>
       </div>
 
@@ -141,7 +139,6 @@ const [firstName, ...lastNames] = profile.name.split(' ');
   }
 
   .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-
   .status { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; padding: 0; list-style: none; }
 
   .stats {
@@ -185,5 +182,7 @@ const [firstName, ...lastNames] = profile.name.split(' ');
   }
   @media (max-width: 480px) {
     .cta .btn { flex: 1 1 auto; justify-content: center; }
+    .cta :global(.cvdl) { flex: 1 1 auto; }
+    .cta :global(.cvdl-btn) { flex: 1 1 auto; }
   }
 </style>

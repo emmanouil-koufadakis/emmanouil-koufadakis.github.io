@@ -1,6 +1,6 @@
 # Emmanouil Koufadakis · CV website
 
-A personal CV site styled like a TV streaming app: a featured billboard, rails of cards you can browse with the arrow keys, case-study pages, a downloadable PDF CV and a contact form. It comes in English (at the root) and Greek (under `/el/`); the flags in the top bar switch between them. Built with [Astro](https://astro.build), Tailwind CSS v4 and a little vanilla TypeScript. Design notes live in [DESIGN.md](DESIGN.md).
+A personal CV site styled like a TV streaming app: a featured billboard, rails of cards you can browse with the arrow keys, case-study pages, a downloadable CV (PDF, plus an editable Word copy for recruitment agencies) and a contact form. It comes in English (at the root) and Greek (under `/el/`); the flags in the top bar switch between them. Built with [Astro](https://astro.build), Tailwind CSS v4 and a little vanilla TypeScript. Design notes live in [DESIGN.md](DESIGN.md).
 
 ## Run it
 
@@ -23,7 +23,7 @@ Open it with any SQLite app, for example [DB Browser for SQLite](https://sqliteb
 | Role dates, platforms, which roles appear on the PDF | `roles`, `role_clients` |
 | Client tiles, skills, education, certifications, languages, volunteering | `clients`, `skill_groups`, `education`, `certifications`, `languages`, `volunteering` |
 | Recommendations, posts, case-study settings, hero stats, impact chart | `recommendations`, `posts`, `case_studies`, `stats`, `impact` |
-| Email, LinkedIn, booking link, PDF file names (`cv_file`, and `cv_file_el` for Greek) | `settings` |
+| Email, LinkedIn, booking link, CV file names (`cv_file` and `cv_docx`, plus `_el` versions for Greek) | `settings` |
 | Your photo | Save it as `src/assets/headshot.jpg` (or .png/.webp/.avif). It appears as a round avatar next to your name in the top bar, in place of the "EK" monogram. |
 
 Tips:
@@ -35,13 +35,13 @@ Tips:
 - The table structure and what each column means are documented in `db/schema.sql`.
 - While `npm run dev` is running, saving the database reloads the page with the new text. A missing key stops the build with its name, so typos are caught before publishing.
 
-After changing content, regenerate the PDFs and social images (English and Greek):
+After changing content, regenerate the CVs and social images (English and Greek):
 
 ```bash
 CV_PHONE="your phone number" SITE_URL="https://<username>.github.io" npm run render:assets
 ```
 
-This writes `public/Emmanouil_Koufadakis_CV.pdf`, `public/og.png`, `public/Emmanouil_Koufadakis_CV_EL.pdf` and `public/og-el.png` using your installed Google Chrome. The phone number goes into the PDF only, never into the website's HTML. Both variables are optional and can also live in `.env` (see `.env.example`).
+This writes the PDF CVs and social images (`public/Emmanouil_Koufadakis_CV.pdf`, `public/og.png` and their `_EL` / `-el` Greek versions) using your installed Google Chrome, and the editable Word CVs (`public/Emmanouil_Koufadakis_CV.docx` and `_EL.docx`). To update only the Word files, which needs no browser, run `npm run render:docx` with the same variables. The phone number goes into the CV files only, never into the website's HTML. Both variables are optional and can also live in `.env` (see `.env.example`).
 
 ## Contact form
 

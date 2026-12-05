@@ -4,6 +4,7 @@
  *   public/og.png                          ← /og
  *   public/Emmanouil_Koufadakis_CV_EL.pdf  ← /el/cv   (Greek)
  *   public/og-el.png                       ← /el/og   (Greek)
+ *   public/Emmanouil_Koufadakis_CV.docx    and _EL.docx: editable Word copies (scripts/cv-docx.ts)
  *
  * Usage:
  *   CV_PHONE="07…" SITE_URL="https://<user>.github.io" npm run render:assets
@@ -16,6 +17,7 @@ import { dev } from 'astro';
 import { chromium } from 'playwright-core';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { writeCvDocxFiles } from './cv-docx.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = (f) => path.join(root, 'public', f);
@@ -48,4 +50,14 @@ try {
 } finally {
   await browser?.close();
   await server.stop();
+}
+
+// The editable Word CVs (no browser needed), with CV_PHONE and SITE_URL from the shell or .env.
+try {
+  process.loadEnvFile(path.join(root, '.env'));
+} catch {
+  // no .env file
+}
+for (const file of await writeCvDocxFiles(path.join(root, 'public'), { phone: process.env.CV_PHONE, siteUrl: process.env.SITE_URL })) {
+  console.log(`✓ public/${path.basename(file)}`);
 }

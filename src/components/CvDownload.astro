@@ -1,0 +1,268 @@
+---
+/**
+ * "Download CV" button with a dropdown to pick the format: PDF, or an editable
+ * Word copy for recruitment agencies. Used in the top bar, the hero and the
+ * case study pages; the footer and the phone menu list both files as links.
+ *
+ * Like the top bar's chevron list, it opens on mouse hover and keyboard focus.
+ * The list is a popover, so it sits above everything (never clipped by the
+ * top bar or a section) and closes on Esc or a click outside.
+ */
+import { getContent } from '../data/content';
+const { profile, t } = getContent(Astro.currentLocale);
+
+interface Props {
+  /** Unique on the page; names the dropdown. */
+  uid: string;
+  /** Button look. */
+  variant?: 'primary' | 'ghost';
+  /** Short "CV" label for the top bar instead of "Download CV". */
+  compact?: boolean;
+  /** Which edge of the button the list lines up with. */
+  align?: 'start' | 'end';
+  class?: string;
+}
+const { uid, variant = 'ghost', compact = false, align = 'start', class: className } = Astro.props;
+const id = `cv-formats-${uid}`;
+const formats = [
+  { kind: 'pdf', badge: 'PDF', href: profile.cvFile, label: t('ui.cvdl.pdf'), hint: t('ui.cvdl.pdf_hint') },
+  { kind: 'word', badge: 'DOCX', href: profile.cvDocx, label: t('ui.cvdl.word'), hint: t('ui.cvdl.word_hint') },
+];
+---
+<div class:list={['cvdl', className]} data-cvdl data-align={align}>
+  <button
+    type="button"
+    class:list={['btn', `btn-${variant}`, 'cvdl-btn']}
+    popovertarget={id}
+    aria-expanded="false"
+    aria-label={compact ? t('ui.common.download_cv') : undefined}
+  >
+    <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" /></svg>
+    <span class="cvdl-label">{compact ? t('ui.nav.cv') : t('ui.common.download_cv')}</span>
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div id={id} popover class="cvdl-menu">
+    <p class="cvdl-title" id={`${id}-title`}>{t('ui.cvdl.choose')}</p>
+    <ul aria-labelledby={`${id}-title`}>
+      {
+        formats.map((f) => (
+          <li>
+            <a href={f.href} download class={`fmt fmt-${f.kind}`}>
+              <span class="badge" aria-hidden="true">{f.badge}</span>
+              <span class="txt">
+                <strong>{f.label}</strong>
+                <span>{f.hint}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .cvdl { display: inline-flex; }
+  .cvdl-btn { gap: 0.55em; }
+  .chev { width: 0.95em; height: 0.95em; margin-inline-start: -0.1em; transition: rotate 0.25s var(--ease-out-soft); }
+  .cvdl:has(.cvdl-menu:popover-open) .chev { rotate: 180deg; }
+
+  /* The list: placed under the button by the script below (it lives in the top layer). */
+  .cvdl-menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: min(17.5rem, calc(100vw - 24px));
+    padding: 0.4rem;
+    border-radius: 14px;
+    border: 1px solid var(--color-line);
+    background: var(--color-bg-raised);
+    color: var(--color-ink);
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.5);
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity 0.18s, translate 0.18s var(--ease-out-soft), overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+  }
+  .cvdl-menu:popover-open { opacity: 1; translate: 0 0; }
+  /* Invisible bridge over the gap to the button, so moving the mouse onto the list keeps it open. */
+  .cvdl-menu::before { content: ''; position: absolute; inset-inline: 0; bottom: 100%; height: 12px; }
+  .cvdl-menu[data-side='above']::before { bottom: auto; top: 100%; }
+  @starting-style {
+    .cvdl-menu:popover-open { opacity: 0; translate: 0 -6px; }
+  }
+  .cvdl-title {
+    margin: 0;
+    padding: 0.45rem 0.7rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+  ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .fmt {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+  .fmt:hover { background: color-mix(in oklab, var(--color-ink) 7%, transparent); }
+  .fmt:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-accent); background: color-mix(in oklab, var(--color-ink) 5%, transparent); }
+  /* File-type badge, tinted like the usual PDF red and Word blue. */
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.2rem;
+    border-radius: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--badge);
+    background: color-mix(in oklab, var(--badge) 14%, transparent);
+    border: 1px solid color-mix(in oklab, var(--badge) 30%, transparent);
+  }
+  .fmt-pdf { --badge: light-dark(oklch(0.52 0.19 27), oklch(0.75 0.15 27)); }
+  .fmt-word { --badge: light-dark(oklch(0.5 0.15 255), oklch(0.75 0.12 255)); }
+  .txt { display: grid; gap: 0.1rem; min-width: 0; }
+  .txt strong { font-weight: 650; font-size: 0.9375rem; line-height: 1.25; }
+  .txt span { font-size: 0.8125rem; line-height: 1.3; color: var(--color-ink-faint); }
+</style>
+
+<script>
+  // Each dropdown opens like the top bar's chevron list: on mouse hover and on keyboard
+  // focus (a tap or Enter toggles it), and closes shortly after the pointer leaves or
+  // when focus moves elsewhere. The list is placed under its button, flipping above it
+  // near the bottom of the window and staying inside the side edges.
+  let lastScroll = 0;
+  addEventListener('scroll', () => (lastScroll = performance.now()), { passive: true, capture: true });
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-cvdl]')) {
+    const btn = root.querySelector<HTMLButtonElement>('.cvdl-btn')!;
+    const menu = root.querySelector<HTMLElement>('.cvdl-menu')!;
+    const links = () => Array.from(menu.querySelectorAll<HTMLAnchorElement>('a'));
+    const EDGE = 12;
+    const GAP = 8;
+
+    const place = () => {
+      const r = btn.getBoundingClientRect();
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      // While opening the list has no size yet, so use its CSS width.
+      const w = menu.offsetWidth || Math.min(17.5 * rem, innerWidth - 24);
+      const h = menu.offsetHeight;
+      let left = root.dataset.align === 'end' ? r.right - w : r.left;
+      left = Math.max(EDGE, Math.min(left, innerWidth - w - EDGE));
+      let top = r.bottom + GAP;
+      const above = h > 0 && top + h > innerHeight - EDGE && r.top - GAP - h > EDGE;
+      if (above) top = r.top - GAP - h;
+      menu.dataset.side = above ? 'above' : 'below';
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+    };
+
+    let closeTimer: ReturnType<typeof setTimeout> | undefined;
+    const isOpen = () => menu.matches(':popover-open');
+    const open = () => {
+      clearTimeout(closeTimer);
+      if (!isOpen()) menu.showPopover();
+    };
+    const close = () => {
+      clearTimeout(closeTimer);
+      if (isOpen()) menu.hidePopover();
+    };
+
+    // Set while the list closes and focus is handed back to the button (by us, or by the
+    // browser after Esc), so that focus doesn't reopen the list.
+    let returningFocus = false;
+    let closing = false;
+    let focusWasInside = false;
+    menu.addEventListener('beforetoggle', (e) => {
+      if ((e as ToggleEvent).newState === 'open') {
+        place();
+      } else {
+        closing = true;
+        focusWasInside = menu.contains(document.activeElement);
+      }
+    });
+    menu.addEventListener('toggle', (e) => {
+      const opened = (e as ToggleEvent).newState === 'open';
+      btn.setAttribute('aria-expanded', String(opened));
+      if (opened) {
+        place();
+        addEventListener('scroll', place, { passive: true, capture: true });
+        addEventListener('resize', place);
+      } else {
+        closing = false;
+        clearTimeout(closeTimer);
+        removeEventListener('scroll', place, { capture: true });
+        removeEventListener('resize', place);
+        // Closed from inside (a choice, or Esc): give focus back to the button.
+        if (focusWasInside) {
+          returningFocus = true;
+          btn.focus({ preventScroll: true });
+          returningFocus = false;
+        }
+      }
+    });
+
+    // Mouse: open on hover (not while the page scrolls under a resting pointer),
+    // close shortly after leaving, unless the keyboard is working inside it.
+    const hoverOpen = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' || performance.now() - lastScroll < 200) return;
+      open();
+    };
+    root.addEventListener('pointerenter', hoverOpen);
+    btn.addEventListener('pointermove', hoverOpen);
+    root.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
+      const active = document.activeElement;
+      if (active && root.contains(active) && active.matches(':focus-visible')) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(close, 180);
+    });
+
+    // Keyboard: open when the button gets focus; Tab then walks through the choices.
+    btn.addEventListener('focus', () => {
+      if (!returningFocus && !closing && btn.matches(':focus-visible')) open();
+    });
+    // A mouse click only ever opens (hover already did); a tap, Enter or Space toggles.
+    btn.addEventListener('click', (e) => {
+      if ((e as PointerEvent).pointerType === 'mouse' && isOpen()) e.preventDefault();
+    });
+    // Focus leaving the button and its list closes it.
+    root.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !root.contains(next)) close();
+    });
+
+    // Arrow keys: Down on the button opens the list at its first choice; Up/Down move inside it.
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      open();
+      links()[0]?.focus();
+    });
+    menu.addEventListener('keydown', (e) => {
+      const items = links();
+      const i = items.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        items[Math.min(i + 1, items.length - 1)]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (i <= 0) btn.focus();
+        else items[i - 1].focus();
+      }
+    });
+    // Picking a format starts the download and closes the list.
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) close();
+    });
+  }
+</script>
