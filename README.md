@@ -41,7 +41,7 @@ After changing content, regenerate the CVs and social images (English and Greek)
 CV_PHONE="your phone number" SITE_URL="https://<username>.github.io" npm run render:assets
 ```
 
-This writes the PDF CVs and social images (`public/Emmanouil_Koufadakis_CV.pdf`, `public/og.png` and their `_EL` / `-el` Greek versions) using your installed Google Chrome, and the editable Word CVs (`public/Emmanouil_Koufadakis_CV.docx` and `_EL.docx`). To update only the Word files, which needs no browser, run `npm run render:docx` with the same variables. The phone number goes into the CV files only, never into the website's HTML. Both variables are optional and can also live in `.env` (see `.env.example`).
+This writes the PDF CVs and social images (`public/Emmanouil_Koufadakis_CV.pdf`, `public/og.png` and their `_EL` / `-el` Greek versions) using your installed Google Chrome, and the editable Word CVs (`public/Emmanouil_Koufadakis_CV.docx` and `_EL.docx`). To update only the Word files, run `npm run render:docx` with the same variables (it uses Chrome only to draw the QR code picture). The phone number goes into the CV files only, never into the website's HTML. With `SITE_URL` set to the live address, both CVs also carry a QR code (top right, captioned "Scan for my portfolio") that opens the site in the CV's language; scans show up in GoatCounter with the referrer `cv-qr`. Both variables are optional and can also live in `.env` (see `.env.example`).
 
 ## Contact form
 

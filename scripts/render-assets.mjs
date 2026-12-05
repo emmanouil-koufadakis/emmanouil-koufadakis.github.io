@@ -52,7 +52,7 @@ try {
   await server.stop();
 }
 
-// The editable Word CVs (no browser needed), with CV_PHONE and SITE_URL from the shell or .env.
+// The editable Word CVs, with CV_PHONE and SITE_URL from the shell or .env.
 try {
   process.loadEnvFile(path.join(root, '.env'));
 } catch {
