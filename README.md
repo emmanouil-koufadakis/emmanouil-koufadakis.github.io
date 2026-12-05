@@ -23,6 +23,7 @@ Open it with any SQLite app, for example [DB Browser for SQLite](https://sqliteb
 | Role dates, platforms, which roles appear on the PDF | `roles`, `role_clients` |
 | Client tiles, skills, education, certifications, languages, volunteering | `clients`, `skill_groups`, `education`, `certifications`, `languages`, `volunteering` |
 | Recommendations, posts, case-study settings, hero stats, impact chart | `recommendations`, `posts`, `case_studies`, `stats`, `impact` |
+| Recruiter facts (About section and the CV header): right to work, notice period, how you take contracts | `texts`: `profile.right_to_work` (site), `profile.right_to_work_cv` (CV), `profile.availability`, `profile.contract_status` |
 | Email, LinkedIn, booking link, CV file names (`cv_file` and `cv_docx`, plus `_el` versions for Greek) | `settings` |
 | Your photo | Save it as `src/assets/headshot.jpg` (or .png/.webp/.avif). It appears as a round avatar next to your name in the top bar, in place of the "EK" monogram. |
 
