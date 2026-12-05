@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "render:assets": "node scripts/render-assets.mjs",
+    "render:docx": "node scripts/cv-docx.ts",
     "astro": "astro"
   },
   "dependencies": {
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "docx": "^9.16.2",
     "playwright-core": "^1.65.1",
     "typescript": "^6.0.3"
   }

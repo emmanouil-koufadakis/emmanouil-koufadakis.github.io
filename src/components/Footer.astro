@@ -15,7 +15,8 @@ const [statsBefore, statsAfter] = t('ui.footer.stats').split('{link}');
     <ul class="links">
       <li><a href={`mailto:${profile.email}`}>{t('ui.footer.email')}</a></li>
       <li><a href={profile.linkedin} rel="me noopener" target="_blank">{t('ui.footer.linkedin')}<span class="sr-only"> {t('ui.common.new_tab')}</span></a></li>
-      <li><a href={profile.cvFile} download>{t('ui.common.download_cv')}</a></li>
+      <li><a href={profile.cvFile} download>{t('ui.nav.download_cv_pdf')}</a></li>
+      <li><a href={profile.cvDocx} download>{t('ui.common.download_cv_word')}</a></li>
     </ul>
     <p class="fine">
       {t('ui.footer.fine', { year, name: profile.name })}

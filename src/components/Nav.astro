@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Monogram from './Monogram.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitch from './LangSwitch.astro';
+import CvDownload from './CvDownload.astro';
 import { getContent } from '../data/content';
 const { profile, href, t } = getContent(Astro.currentLocale);
 import { headshot } from '../data/headshot';
@@ -55,10 +56,7 @@ const MAX_TABS = 4;
     </nav>
     <div class="actions">
       <ThemeToggle />
-      <a class="btn btn-primary cv-btn" href={profile.cvFile} download>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" /></svg>
-        <span class="cv-label">{t('ui.nav.cv')} <span class="cv-ext">{t('ui.nav.cv_ext')}</span></span>
-      </a>
+      <CvDownload uid="nav" variant="primary" compact align="end" class="cv-dl" />
       <LangSwitch />
       <button class="menu-btn" type="button" popovertarget="site-menu" aria-label={t('ui.nav.menu')}>
         <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -72,6 +70,9 @@ const MAX_TABS = 4;
       {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       <li class="menu-cv">
         <a href={profile.cvFile} download>{t('ui.nav.download_cv_pdf')}</a>
+      </li>
+      <li class="menu-cv-word">
+        <a href={profile.cvDocx} download>{t('ui.common.download_cv_word')}</a>
       </li>
     </ul>
   </nav>
@@ -212,7 +213,7 @@ const MAX_TABS = 4;
   }
   .more-list a:focus-visible { box-shadow: inset 0 0 0 2px var(--color-accent); }
   .actions { display: flex; align-items: center; gap: 0.6rem; }
-  .cv-btn { min-height: 44px; padding: 0.6rem 1rem; font-size: 0.9375rem; }
+  .actions :global(.cvdl-btn) { min-height: 44px; padding: 0.6rem 0.85rem 0.6rem 1rem; font-size: 0.9375rem; }
 
   /* ---------- hamburger + menu (shown below the desktop breakpoint) ---------- */
   .menu-btn {
@@ -281,7 +282,7 @@ const MAX_TABS = 4;
   .menu a:hover { background: color-mix(in oklab, var(--color-ink) 8%, transparent); }
   .menu a:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-accent); }
   .menu-cv { margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px solid var(--color-line); }
-  .menu-cv a { color: var(--color-accent); }
+  .menu-cv a, .menu-cv-word a { color: var(--color-accent); }
 
   @media (max-width: 700px) {
     nav.desktop { display: none; }
@@ -291,27 +292,26 @@ const MAX_TABS = 4;
   @media (min-width: 701px) {
     .menu { display: none; }
   }
-  /* If even zero tabs don't fit, the bar tightens first: the CV button drops its "PDF" label and the spacing shrinks... */
-  .nav[data-tight] .cv-ext { display: none; }
+  /* If even zero tabs don't fit, the bar tightens first: the spacing shrinks... */
   .nav[data-tight] nav.desktop { padding-left: 0; }
   .nav[data-tight] .actions { gap: 0.45rem; }
+  .nav[data-tight] .actions :global(.cvdl-btn) { padding-inline: 0.75rem 0.6rem; gap: 0.4em; }
   /* ...and as a last resort (e.g. big browser zoom) the name steps aside for the photo. */
   .nav[data-compact] .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 560px) {
     /* Visually hidden but still the link's accessible name. */
     .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .cv-ext { display: none; }
   }
   /* Small phones: tighter spacing so photo, theme, CV, flags and menu all fit (down to 320px). */
   @media (max-width: 400px) {
     .nav-inner { gap: 0.5rem; }
     .actions { gap: 0.4rem; }
-    .cv-btn { padding-inline: 0.75rem; }
+    .actions :global(.cvdl-btn) { padding-inline: 0.7rem 0.6rem; }
   }
   /* The smallest phones (320px): the CV button shows just its download icon; the label stays for screen readers. */
   @media (max-width: 340px) {
-    .cv-btn { width: 44px; padding-inline: 0; justify-content: center; }
-    .cv-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .actions :global(.cvdl-btn) { padding-inline: 0.65rem 0.5rem; gap: 0.25em; }
+    .actions :global(.cvdl-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
 </style>
 

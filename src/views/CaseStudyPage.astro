@@ -8,6 +8,7 @@ import PosterCard from '../components/PosterCard.astro';
 import ImpactChart from '../components/ImpactChart.astro';
 import MvvmArchitecture from '../components/MvvmArchitecture.astro';
 import MvvmDiagrams from '../components/MvvmDiagrams.astro';
+import CvDownload from '../components/CvDownload.astro';
 import { getContent } from '../data/content';
 
 /** One case study page; src/pages/work/[slug].astro and src/pages/el/work/[slug].astro render it. */
@@ -81,7 +82,7 @@ const facts = [
         </ul>
         <div class="side-cta">
           <a class="btn btn-primary" href={href('/#contact')}>{t('ui.common.get_in_touch')}</a>
-          <a class="btn btn-ghost" href={profile.cvFile} download>{t('ui.common.download_cv')}</a>
+          <CvDownload uid="case" align="end" class="side-dl" />
         </div>
       </aside>
     </div>
@@ -187,7 +188,8 @@ const facts = [
   dd { margin: 0.2rem 0 0; font-weight: 550; }
   .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
   .side-cta { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
-  .side-cta .btn { justify-content: center; }
+  .side-cta .btn, .side-cta :global(.cvdl-btn) { justify-content: center; }
+  .side-cta :global(.cvdl), .side-cta :global(.cvdl-btn) { width: 100%; }
 
   @media (max-width: 900px) {
     .cs-body { grid-template-columns: 1fr; }

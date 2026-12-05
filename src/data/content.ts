@@ -189,6 +189,8 @@ function load(lang: Lang) {
     stats: all('SELECT id, value FROM stats ORDER BY sort').map((r) => ({ value: String(r.value), label: t(`stat.${r.id}.label`) })),
     /** The PDF in this language (the Greek one falls back to English if not set). */
     cvFile: (lang === 'el' && setting('cv_file_el')) || setting('cv_file'),
+    /** The editable Word version in this language (falls back to English if not set). */
+    cvDocx: (lang === 'el' && setting('cv_docx_el')) || setting('cv_docx'),
   };
 
   /* ----- experience and clients ----- */

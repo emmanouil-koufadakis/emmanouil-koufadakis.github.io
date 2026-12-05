@@ -46,6 +46,7 @@ export function initEventTracking() {
 
       const href = el.getAttribute('href') ?? '';
       if (href.endsWith('.pdf')) trackEvent('download-cv', 'CV downloaded');
+      else if (href.endsWith('.docx')) trackEvent('download-cv-word', 'Word CV downloaded');
       else if (href.startsWith('mailto:')) trackEvent('email-click', 'Email link clicked');
       else if (href.includes('linkedin.com')) trackEvent('linkedin-click', 'LinkedIn link clicked');
     },
