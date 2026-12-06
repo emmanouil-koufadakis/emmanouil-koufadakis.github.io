@@ -61,7 +61,9 @@ Without a key, the form opens the visitor's email app with the message filled in
 
 ## Search engines
 
-The site is verified in [Google Search Console](https://search.google.com/search-console) with your personal Google account, and the sitemap (`/sitemap-index.xml`, listing both languages) is submitted there. Keep `public/googlecc0a25c1cd73bb6f.html`: removing it un-verifies the site.
+The site is verified in [Google Search Console](https://search.google.com/search-console) with your personal Google account, and the sitemap (`/sitemap-index.xml`, listing both languages) is submitted there. [Bing Webmaster Tools](https://www.bing.com/webmasters) (signed in with the same Google account) imported the site and its sitemaps from Search Console, so it needs no file of its own. Keep `public/googlecc0a25c1cd73bb6f.html`: removing it un-verifies the site in Google, and Bing relies on that verification.
+
+Both tools re-read the sitemap on their own, so new pages are picked up without resubmitting. To hurry a new or changed page, use URL Inspection → Request indexing in Search Console, and URL Submission in Bing.
 
 ## Privacy
 
