@@ -39,8 +39,8 @@ export default defineConfig({
     sitemap({
       // The /cv and /og pages only exist to render the PDF and social image.
       filter: (page) => !/\/(cv|og)\/?$/.test(page),
-      // Lists each page with its other-language version (hreflang).
-      i18n: { defaultLocale: 'en', locales: { en: 'en-GB', el: 'el-GR' } },
+      // Lists each page with its other-language version (hreflang), with the same codes as the pages' own links.
+      i18n: { defaultLocale: 'en', locales: { en: 'en-GB', el: 'el' } },
     }),
   ],
   env: {

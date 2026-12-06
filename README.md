@@ -59,6 +59,10 @@ Without a key, the form opens the visitor's email app with the message filled in
 2. In the repository: **Settings → Pages → Source: GitHub Actions**.
 3. Push to `main`. `.github/workflows/deploy.yml` builds and publishes the site to `https://<username>.github.io`.
 
+## Search engines
+
+The site is verified in [Google Search Console](https://search.google.com/search-console) with your personal Google account, and the sitemap (`/sitemap-index.xml`, listing both languages) is submitted there. Keep `public/googlecc0a25c1cd73bb6f.html`: removing it un-verifies the site.
+
 ## Privacy
 
 `sources/` (original CVs, applications, notes) is git-ignored and never published. The site shows email, LinkedIn and town only.
