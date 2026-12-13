@@ -69,7 +69,10 @@ The site lives at **https://emmanouil-koufadakis.co.uk**; the old `https://emman
 
 ## Search engines
 
-The site is verified in [Google Search Console](https://search.google.com/search-console) with your personal Google account, and the sitemap (`/sitemap-index.xml`, listing both languages) is submitted there. [Bing Webmaster Tools](https://www.bing.com/webmasters) (signed in with the same Google account) imported the site and its sitemaps from Search Console, so it needs no file of its own. Keep `public/googlecc0a25c1cd73bb6f.html`: removing it un-verifies the site in Google, and Bing relies on that verification.
+The site is in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), both under your personal Google account.
+
+- **Google:** a *Domain* property for `emmanouil-koufadakis.co.uk`, verified by the `google-site-verification=…` TXT record in Cloudflare (keep that record), with both sitemaps submitted. The old `https://emmanouil-koufadakis.github.io/` property is kept with a **Change of address** to the new domain, so Google carries its history over; leave `public/googlecc0a25c1cd73bb6f.html` in place, it verified that old property.
+- **Bing:** the new domain was imported from Search Console, so it relies on Google's verification, and its sitemap is submitted there. The old `github.io` site is still listed; Bing follows the 301 redirects on its own.
 
 Both tools re-read the sitemap on their own, so new pages are picked up without resubmitting. To hurry a new or changed page, use URL Inspection → Request indexing in Search Console, and URL Submission in Bing.
 
