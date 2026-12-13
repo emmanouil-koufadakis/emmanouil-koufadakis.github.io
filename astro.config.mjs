@@ -3,8 +3,8 @@ import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// The public URL of the site. GitHub Actions sets SITE_URL to
-// https://<owner>.github.io; locally it falls back to the dev server.
+// The public URL of the site. GitHub Actions sets SITE_URL to the custom
+// domain (https://emmanouil-koufadakis.co.uk); locally it falls back to the dev server.
 const site = process.env.SITE_URL || 'http://localhost:4321';
 
 // All text lives in db/content.db. While the dev server runs, saving the
