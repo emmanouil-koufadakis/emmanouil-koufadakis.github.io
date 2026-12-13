@@ -39,7 +39,7 @@ Tips:
 After changing content, regenerate the CVs and social images (English and Greek):
 
 ```bash
-CV_PHONE="your phone number" SITE_URL="https://<username>.github.io" npm run render:assets
+CV_PHONE="your phone number" SITE_URL="https://emmanouil-koufadakis.co.uk" npm run render:assets
 ```
 
 This writes the PDF CVs and social images (`public/Emmanouil_Koufadakis_CV.pdf`, `public/og.png` and their `_EL` / `-el` Greek versions) using your installed Google Chrome, and the editable Word CVs (`public/Emmanouil_Koufadakis_CV.docx` and `_EL.docx`). To update only the Word files, run `npm run render:docx` with the same variables (it uses Chrome only to draw the QR code picture). The phone number goes into the CV files only, never into the website's HTML. With `SITE_URL` set to the live address, both CVs also carry a QR code (top right, captioned "Scan for my portfolio") that opens the site in the CV's language; scans show up in GoatCounter with the referrer `cv-qr`. Both variables are optional and can also live in `.env` (see `.env.example`).
@@ -57,7 +57,15 @@ Without a key, the form opens the visitor's email app with the message filled in
 
 1. Create a public repository named `<username>.github.io` on your personal GitHub account.
 2. In the repository: **Settings → Pages → Source: GitHub Actions**.
-3. Push to `main`. `.github/workflows/deploy.yml` builds and publishes the site to `https://<username>.github.io`.
+3. Push to `main`. `.github/workflows/deploy.yml` builds and publishes the site.
+
+### Custom domain
+
+The site lives at **https://emmanouil-koufadakis.co.uk**; the old `https://emmanouil-koufadakis.github.io` address redirects there, so earlier links and CV QR codes keep working.
+
+- **DNS (Cloudflare):** four `A` and four `AAAA` records for the bare domain pointing at GitHub Pages, and a `CNAME` for `www` pointing at `emmanouil-koufadakis.github.io`. They must stay **DNS only** (grey cloud), not proxied, or GitHub can't renew the HTTPS certificate.
+- **GitHub:** the repository's **Settings → Pages** has the custom domain with **Enforce HTTPS** on, and your account's **Settings → Pages** lists the domain as verified (a `_github-pages-challenge-…` TXT record in Cloudflare), so no one else can use it on GitHub.
+- **The address in the code:** `SITE_URL` in `deploy.yml`. If the domain ever changes, change it there and re-render the CVs (above) so their links and QR codes follow.
 
 ## Search engines
 

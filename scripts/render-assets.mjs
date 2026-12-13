@@ -7,7 +7,7 @@
  *   public/Emmanouil_Koufadakis_CV.docx    and _EL.docx: editable Word copies (scripts/cv-docx.ts)
  *
  * Usage:
- *   CV_PHONE="07…" SITE_URL="https://<user>.github.io" npm run render:assets
+ *   CV_PHONE="07…" SITE_URL="https://emmanouil-koufadakis.co.uk" npm run render:assets
  *
  * Both variables are optional (they can also live in .env). The phone number is
  * only ever written into the PDF, never into the deployed HTML.
