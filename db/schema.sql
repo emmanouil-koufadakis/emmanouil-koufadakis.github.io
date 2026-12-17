@@ -136,7 +136,9 @@ CREATE TABLE posts (
 -- Case studies. diagram = "mvvm" adds the architecture and UML sections.
 -- Text: case.<slug>.title, .subtitle, .client, .role, .period, .team,
 --       .metric_value, .metric_label, .summary, .tag.<n>, .body (Markdown;
---       a line "{{impact-chart}}" places the impact chart)
+--       a line "{{impact-chart}}" places the impact chart),
+--       .meta_description (optional: search-result text when the summary
+--       is over 160 characters)
 CREATE TABLE case_studies (
   slug     TEXT PRIMARY KEY,
   sort     INTEGER NOT NULL,

@@ -16,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = `${profile.name}, ${profile.headline}. ${profile.pitch}`,
+  description = profile.metaDescription ?? `${profile.name}, ${profile.headline}. ${profile.pitch}`,
   image = defaultImage,
   noindex = false,
 } = Astro.props;

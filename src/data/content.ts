@@ -65,6 +65,8 @@ export type CaseStudy = {
   team?: string;
   metric?: { value: string; label: string };
   summary: string;
+  /** Shorter summary for search results, when the summary is over 160 characters. */
+  metaDescription?: string;
   tags: string[];
   /** Markdown; a line "{{impact-chart}}" places the impact chart. */
   body: string;
@@ -175,6 +177,8 @@ function load(lang: Lang) {
     credentials: t('profile.credentials'),
     headline: t('profile.headline'),
     pitch: t('profile.pitch'),
+    /** Description for search results; under 160 characters (Bing flags longer ones). */
+    metaDescription: opt('profile.meta_description'),
     about: list('profile.about'),
     cvSummary: t('profile.cv_summary'),
     location: t('profile.location'),
@@ -294,6 +298,7 @@ function load(lang: Lang) {
       team: opt(`${k}.team`),
       metric: metricValue ? { value: metricValue, label: t(`${k}.metric_label`) } : undefined,
       summary: t(`${k}.summary`),
+      metaDescription: opt(`${k}.meta_description`),
       tags: list(`${k}.tag`),
       body: t(`${k}.body`),
     };

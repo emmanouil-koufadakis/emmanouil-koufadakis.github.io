@@ -32,7 +32,7 @@ const facts = [
   ...(d.team ? [{ label: t('ui.case.team'), value: d.team }] : []),
 ];
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.metaDescription ?? d.summary}>
   <article>
     <header class="cs-hero art" style={`--h: ${d.hue}`}>
       <div class="wrap cs-hero-inner">
